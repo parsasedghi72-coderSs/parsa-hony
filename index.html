@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امپراتوری عسل پارسا | لوکس و طبیعی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+        body { font-family: 'Vazirmatn', sans-serif; scroll-behavior: smooth; background-color: #fffaf0; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); border-radius: 2rem; border: 1px solid #fbbf24; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+        .active { display: flex; }
+        .star { cursor: pointer; font-size: 1.5rem; color: #ddd; }
+        .star.gold { color: #fbbf24; }
+        .floating-chat { position: fixed; bottom: 20px; right: 20px; z-index: 999; }
+        .hero-bg { background: linear-gradient(135deg, #fbbf24 0%, #ffed4a 100%); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="floating-chat">
+        <button onclick="alert('پشتیبان پادشاهی: در حال حاضر در حال برداشت عسل هستیم!')" class="bg-yellow-500 text-white p-4 rounded-full shadow-2xl animate-bounce">💬</button>
+    </div>
+
+    <nav class="glass-card flex justify-between items-center py-4 px-8 sticky top-4 z-50">
+        <h1 class="text-xl md:text-2xl font-black text-yellow-600">🍯 زنبورستان پارسا</h1>
+        <div class="flex gap-4 items-center font-bold text-sm">
+            <a href="#about" class="hidden md:block">درباره ما</a>
+            <a href="#all-products" class="hidden md:block">محصولات</a>
+            <button onclick="toggleModal('authModal')" id="loginBtn" class="bg-white border-2 border-yellow-400 px-4 py-2 rounded-xl">👤 ورود</button>
+            <div onclick="checkAccess()" class="bg-yellow-400 p-3 rounded-2xl cursor-pointer flex items-center gap-2 shadow-lg hover:scale-105 transition">
+                🛒 <span id="cartCount">۰</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="glass-card hero-bg text-center py-16 mb-16 border-none">
+        <h2 class="text-4xl md:text-6xl font-black text-white mb-6 drop-shadow-lg">طعم واقعی طبیعت زنجان</h2>
+        <p class="text-yellow-900 font-bold mb-8 text-lg">مستقیم از کندو تا سفره پادشاهی شما 🐝</p>
+        <div class="flex justify-center gap-4">
+            <a href="#all-products" class="bg-gray-900 text-white px-8 py-4 rounded-2xl font-bold hover:scale-105 transition">شروع خرید</a>
+            <a href="#contact" class="bg-white text-gray-900 px-8 py-4 rounded-2xl font-bold hover:scale-105 transition">ارتباط با ما</a>
+        </div>
+    </header>
+
+    <section id="popular" class="mb-16">
+        <h2 class="text-3xl font-black text-center mb-10 text-gray-800 italic">🔥 محبوب‌ترین‌های امپراتوری</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div onclick="openP('عسل وحشی کوهستان', 'کمیاب‌ترین عسل منطقه زنجان.', 850000, '🏔️')" class="glass-card flex items-center gap-6 border-r-8 border-red-500 cursor-pointer hover:shadow-2xl transition">
+                <div class="text-6xl">🏔️</div>
+                <div><h3 class="font-bold text-xl">عسل وحشی کوهستان</h3><p class="text-red-500 font-black">۸۵۰,۰۰۰ تومان</p></div>
+            </div>
+            <div onclick="openP('ژل رویال خالص', 'غذای ملکه؛ بمب انرژی و جوانی.', 1200000, '👑')" class="glass-card flex items-center gap-6 border-r-8 border-yellow-500 cursor-pointer hover:shadow-2xl transition">
+                <div class="text-6xl">👑</div>
+                <div><h3 class="font-bold text-xl">ژل رویال (سلطنتی)</h3><p class="text-red-500 font-black">۱,۲۰۰,۰۰۰ تومان</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="all-products" class="mb-16">
+        <h2 class="text-3xl font-black text-center mb-10 text-gray-800">📦 ویترین کامل محصولات</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div onclick="openP('عسل آویشن', 'برای گلو درد عالیه.', 380000, '🍯')" class="glass-card text-center cursor-pointer hover:scale-105 transition">
+                <div class="text-5xl mb-4">🍯</div>
+                <h3 class="font-bold">عسل آویشن</h3>
+                <p class="text-gray-500 font-black">۳۸۰,۰۰۰ تومان</p>
+            </div>
+            <div onclick="openP('عسل گون', 'مقوی معده و اعصاب.', 310000, '🐝')" class="glass-card text-center cursor-pointer hover:scale-105 transition">
+                <div class="text-5xl mb-4">🐝</div>
+                <h3 class="font-bold">عسل گون</h3>
+                <p class="text-gray-500 font-black">۳۱۰,۰۰۰ تومان</p>
+            </div>
+            <div onclick="openP('عسل چهل گیاه', 'عمومی و خوش‌طعم.', 290000, '🌼')" class="glass-card text-center cursor-pointer hover:scale-105 transition">
+                <div class="text-5xl mb-4">🌼</div>
+                <h3 class="font-bold">عسل چهل گیاه</h3>
+                <p class="text-gray-500 font-black">۲۹۰,۰۰۰ تومان</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="glass-card bg-white mb-16 overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="text-8xl">📜</div>
+            <div>
+                <h2 class="text-3xl font-black mb-4 text-yellow-600">📖 داستان امپراتوری ما</h2>
+                <p class="text-gray-700 leading-relaxed italic">
+                    زنبورستان پارسا با بیش از ۱۵ سال سابقه در دامنه‌های سرسبز زنجان، عسل را نه به عنوان یک کالا، بلکه به عنوان یک معجون سلامتی تولید می‌کند. ما بدون واسطه، شهد خالص طبیعت را مستقیم از کندو به سفره شما می‌آوریم.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="glass-card mb-16">
+        <h2 class="text-2xl font-black mb-8 text-center text-yellow-700">⭐ نظرات مشتریان وفادار</h2>
+        <div id="reviewContainer" class="space-y-4 mb-8">
+            <div class="bg-white/50 p-4 rounded-xl border-l-4 border-yellow-400 shadow-sm">
+                <p class="font-bold">علی از زنجان:</p>
+                <p class="text-sm text-gray-600 italic">"عسل وحشی که خریدم واقعاً عطر کوهستان می‌داد، عالی بود!"</p>
+            </div>
+        </div>
+        <div class="bg-yellow-50 p-6 rounded-3xl border-2 border-yellow-100">
+            <p class="font-bold mb-2">ثبت نظر و امتیاز پادشاهی:</p>
+            <div class="flex gap-2 mb-4">
+                <span onclick="setRate(1)" class="star">★</span><span onclick="setRate(2)" class="star">★</span><span onclick="setRate(3)" class="star">★</span><span onclick="setRate(4)" class="star">★</span><span onclick="setRate(5)" class="star">★</span>
+            </div>
+            <textarea id="revText" placeholder="تجربه خریدت رو برای بقیه بنویس..." class="w-full p-4 rounded-xl border-none outline-none mb-4 shadow-inner bg-white"></textarea>
+            <button onclick="addReview()" class="w-full bg-yellow-500 text-white py-3 rounded-xl font-bold hover:bg-yellow-600 transition">ثبت نظر</button>
+        </div>
+    </section>
+
+    <footer id="contact" class="glass-card bg-gray-900 text-white p-10 mb-0 border-none">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-3xl font-black mb-6 text-yellow-500 italic text-center">📬 تماس با مدیریت</h2>
+                <div class="space-y-4 font-bold text-sm">
+                    <p class="flex items-center gap-3">📍 آدرس: زنجان، ابتدای جاده تبریز، کوی امپراتوری پارسا</p>
+                    <p class="flex items-center gap-3">📞 موبایل: <span class="text-yellow-400">09123456789</span></p>
+                    <p class="flex items-center gap-3">📧 ایمیل: <span class="text-yellow-400">info@parsa-honey.com</span></p>
+                </div>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('پیام شما به خزانه ارسال شد! 💀');" class="space-y-4">
+                <input type="text" placeholder="نام شما" class="p-4 rounded-xl bg-white/10 border border-gray-700 outline-none w-full focus:border-yellow-500 transition">
+                <textarea placeholder="پیام یا پیشنهاد شما..." class="p-4 rounded-xl bg-white/10 border border-gray-700 outline-none w-full h-32 focus:border-yellow-500 transition"></textarea>
+                <button class="bg-yellow-500 text-gray-900 px-12 py-4 rounded-2xl font-black text-lg hover:bg-yellow-400 transition w-full">ارسال پیام سریع</button>
+            </form>
+        </div>
+    </footer>
+
+    <div id="checkoutModal" class="modal p-4">
+        <div class="bg-white w-full max-w-3xl rounded-[3rem] p-8 overflow-y-auto max-h-[90vh] shadow-2xl border-4 border-yellow-500">
+            <h2 class="text-2xl font-black mb-6 text-yellow-700 border-b-2 border-yellow-100 pb-2">📦 فرم نهایی ارسال سفارش</h2>
+            <form class="grid grid-cols-1 md:grid-cols-2 gap-4" onsubmit="submitOrder(event)">
+                <input type="text" id="cName" placeholder="نام و نام خانوادگی" required class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500">
+                <input type="tel" id="cPhone" placeholder="شماره موبایل (۰۹...)" required class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500 text-left">
+                <input type="text" id="cProvince" placeholder="استان" required class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500">
+                <input type="text" id="cCity" placeholder="شهر" required class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500">
+                <input type="text" id="cZip" placeholder="کد پستی (۱۰ رقمی)" required class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500 text-left">
+                <input type="email" id="cEmail" placeholder="ایمیل (اختیاری)" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-yellow-500 text-left">
+                <textarea id="cAddress" placeholder="آدرس دقیق پستی (کوچه، پلاک، واحد)" required class="md:col-span-2 p-3 border rounded-xl h-24 outline-none focus:ring-2 focus:ring-yellow-500"></textarea>
+                
+                <div class="md:col-span-2 bg-yellow-50 p-4 rounded-2xl border-2 border-dashed border-yellow-300 my-4 text-center">
+                    <p class="text-lg font-bold text-gray-800">💰 مجموع مبلغ فاکتور: <span id="finalPrice" class="text-red-600">۰</span> تومان</p>
+                    <p class="text-xs text-gray-500 mt-1 text-center">هزینه ارسال به سراسر کشور: رایگان (هدیه پادشاه 🎁)</p>
+                </div>
+
+                <button type="submit" class="md:col-span-2 bg-green-600 text-white py-4 rounded-2xl font-bold text-xl hover:bg-green-700 transition shadow-lg">تایید و اتصال به درگاه بانکی 💳</button>
+            </form>
+            <button onclick="toggleModal('checkoutModal')" class="w-full mt-4 text-gray-400 hover:text-red-500 font-bold text-center">بازگشت به فروشگاه</button>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal p-4">
+        <div class="bg-white w-full max-w-md rounded-[2.5rem] p-8 text-center border-t-8 border-yellow-500">
+            <h2 class="text-2xl font-black mb-6">🔐 ورود به ارتش</h2>
+            <input id="userName" type="text" placeholder="نام کاربری" class="w-full p-3 mb-4 border rounded-xl text-center outline-none">
+            <button onclick="login()" class="w-full bg-yellow-500 py-4 rounded-2xl font-bold text-white">ورود و ثبت نام</button>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal p-4">
+        <div class="bg-white w-full max-w-2xl rounded-[3rem] p-10 relative">
+            <button onclick="toggleModal('productModal')" class="absolute top-6 left-6 text-2xl text-gray-400">✕</button>
+            <div class="text-center">
+                <div id="pImg" class="text-8xl mb-4 text-center"></div>
+                <h2 id="pTitle" class="text-3xl font-black mb-2 text-gray-800 text-center"></h2>
+                <p id="pDesc" class="text-gray-600 mb-6 text-center"></p>
+                <div id="pPrice" class="text-red-500 text-3xl font-black mb-6 italic text-center"></div>
+                <button onclick="addFromModal()" class="w-full bg-yellow-400 py-4 rounded-2xl font-bold hover:shadow-lg transition">🛒 افزودن به سبد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let count = 0; let totalPrice = 0; let isLoggedIn = false; let currentRate = 0;
+
+        function toggleModal(id) { document.getElementById(id).classList.toggle('active'); }
+        
+        function login() {
+            const name = document.getElementById('userName').value;
+            if(!name) return;
+            isLoggedIn = true;
+            document.getElementById('loginBtn').innerText = '👑 ' + name;
+            toggleModal('authModal');
+        }
+
+        function openP(title, desc, price, img) {
+            document.getElementById('pTitle').innerText = title;
+            document.getElementById('pDesc').innerText = desc;
+            document.getElementById('pPrice').innerText = price.toLocaleString() + ' تومان';
+            document.getElementById('pPrice').dataset.value = price;
+            document.getElementById('pImg').innerText = img;
+            toggleModal('productModal');
+        }
+
+        function addFromModal() {
+            if(!isLoggedIn) { toggleModal('authModal'); return; }
+            count++;
+            totalPrice += parseInt(document.getElementById('pPrice').dataset.value);
+            document.getElementById('cartCount').innerText = count;
+            toggleModal('productModal');
+            alert('به سبد اضافه شد! ✅');
+        }
+
+        function checkAccess() {
+            if(!isLoggedIn) toggleModal('authModal');
+            else if(count === 0) alert('اول یه عسل انتخاب کن پادشاه! 😂');
+            else {
+                document.getElementById('finalPrice').innerText = totalPrice.toLocaleString();
+                toggleModal('checkoutModal');
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            alert('اطلاعات با موفقیت ثبت شد! در حال انتقال به درگاه بانکی برای مبلغ ' + totalPrice.toLocaleString() + ' تومان... 🍯');
+        }
+
+        function setRate(n) {
+            currentRate = n;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((s, i) => s.classList.toggle('gold', i < n));
+        }
+
+        function addReview() {
+            const text = document.getElementById('revText').value;
+            if(!text) return;
+            const div = document.createElement('div');
+            div.className = "bg-white/50 p-4 rounded-xl border-l-4 border-green-400 shadow-sm";
+            div.innerHTML = `<p class="font-bold">شما (امتیاز: ${currentRate}):</p><p class="text-sm text-gray-600 italic">${text}</p>`;
+            document.getElementById('reviewContainer').appendChild(div);
+            document.getElementById('revText').value = '';
+            alert('نظر شما با موفقیت ثبت شد پادشاه! 👑');
+        }
+    </script>
+</body>
+</html>
